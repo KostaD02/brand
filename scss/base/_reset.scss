@@ -49,6 +49,18 @@ textarea {
   max-height: var(--#{$prefix}textarea-max-height);
 }
 
+// ? Fast taps on controls should act as taps, not as a double-tap page zoom
+a,
+button,
+input,
+select,
+textarea,
+label,
+summary,
+[role="button"] {
+  touch-action: manipulation;
+}
+
 :focus {
   outline: none;
 }

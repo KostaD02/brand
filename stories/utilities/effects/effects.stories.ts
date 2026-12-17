@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/html-vite";
 
-import { reveal } from "../../../js/index.ts";
+import { reveal } from "../../../js/reveal.ts";
 
 type Animation =
   | "fade-in"

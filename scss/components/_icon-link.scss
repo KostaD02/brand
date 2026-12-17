@@ -9,7 +9,10 @@
   align-items: center;
   justify-content: center;
   padding: var(--#{$prefix}icon-link-padding);
+  border: 0;
+  background: none;
   color: var(--#{$prefix}text-muted);
+  cursor: pointer;
   transition: var(--#{$prefix}transition);
 
   &::after {
@@ -17,7 +20,8 @@
   }
 
   &:hover,
-  &:focus-visible {
+  &:focus-visible,
+  &[aria-pressed="true"] {
     color: var(--#{$prefix}accent);
   }
 

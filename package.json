@@ -39,6 +39,21 @@
       "default": "./dist/kostad-brand.js"
     },
     "./js/min": "./dist/kostad-brand.min.js",
+    "./js/diagrams": {
+      "types": "./dist/kostad-brand-diagrams.d.ts",
+      "default": "./dist/kostad-brand-diagrams.js"
+    },
+    "./js/diagrams/min": "./dist/kostad-brand-diagrams.min.js",
+    "./js/lightbox": {
+      "types": "./dist/kostad-brand-lightbox.d.ts",
+      "default": "./dist/kostad-brand-lightbox.js"
+    },
+    "./js/lightbox/min": "./dist/kostad-brand-lightbox.min.js",
+    "./js/reveal": {
+      "types": "./dist/kostad-brand-reveal.d.ts",
+      "default": "./dist/kostad-brand-reveal.js"
+    },
+    "./js/reveal/min": "./dist/kostad-brand-reveal.min.js",
     "./tokens.json": "./dist/kostad-brand-tokens.json",
     "./scss": "./scss/main.scss",
     "./scss/*": "./scss/*",
@@ -101,6 +116,7 @@
     "eslint": "^10.8.1",
     "eslint-config-prettier": "^10.1.8",
     "husky": "^9.1.7",
+    "mermaid": "^12.3.0",
     "prettier": "^3.9.6",
     "release-it": "^21.0.2",
     "sass": "^1.102.0",

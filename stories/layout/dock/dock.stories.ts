@@ -100,7 +100,7 @@ export const Flow: Story = {
   tags: ["!dev"],
   render: () =>
     frame(
-      "5rem",
+      "6.5rem",
       `
   <ul class="kd-dock kd-dock--flow">
 ${links}

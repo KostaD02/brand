@@ -71,6 +71,14 @@ spacing.
 
 <Canvas of={ContentStories.ProseRhythm} />
 
+Headings open a section, so they take more room above than below: `h2` gets
+`--kd-space-5` above and `--kd-space-3` below, `h3` `--kd-space-4` and `--kd-space-2`, and
+`h4` to `h6` `--kd-space-3` and `--kd-space-2`. A paragraph inside a `blockquote` drops its
+bottom margin, so the quote does not end on an empty line.
+
+> These margins are set on `.kd-prose h2` and outrank a single class on the heading. A
+> `kd-heading` inside prose keeps its look and takes the prose margins.
+
 ## Lists in prose
 
 A `ul` that never passed through an author, the kind a markdown pipeline emits, picks up
@@ -80,6 +88,10 @@ without the guard an authored list would carry both at once and every item would
 markers. Both markers point into the text, so under `dir="rtl"` they flip to `◃`.
 
 <Canvas of={ContentStories.ProseLists} />
+
+Both `ul` and `ol` sit flush with the paragraphs around them: no inline padding, and
+`list-style-position: inside`, so the marker starts where the text does. Items are one
+`--kd-space-1` apart. A list inside an item is indented by `--kd-space-4`.
 
 ## Overflow
 

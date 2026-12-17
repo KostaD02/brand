@@ -25,6 +25,9 @@ reduced-motion guard, which ships here and nowhere else.
   and 120px tall, and cannot be dragged wider than its container or taller than 600px. The
   minimum width is written as `min(100%, var(--kd-textarea-min-width))`, because a plain
   `min-width` outranks `max-width` and would let a narrow column overflow.
+- Links, buttons, form controls, `label`, `summary` and `[role="button"]` get
+  `touch-action: manipulation`, so two fast taps act as two taps and not as a double-tap
+  zoom of the page. Pinch zoom and panning are untouched.
 
 ## Form fonts
 

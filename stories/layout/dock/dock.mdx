@@ -38,7 +38,7 @@ have.
 `kd-dock__text` is for the item that is words rather than an icon, usually an address on
 the opposite rail. `writing-mode: vertical-rl` turns the line on its side so it runs down
 the edge, and the tracking is opened up because rotated text at that size closes in on
-itself.
+itself. A `--kd-space-1` block padding keeps it off its neighbours.
 
 It is also complete on its own anchor now, which matters because the thing in this slot is
 almost always a `mailto:` link. It cancels the sliding underline the elements layer draws
@@ -57,6 +57,10 @@ under every bare `<a>`, carries `--kd-transition`, and goes accent on `:hover` a
 centred row, takes full width and hides the tail, so the rail rejoins the document flow at
 the bottom of the page. `__text` flips back to `horizontal-tb` under it as well. On its
 own it is unconditional: the rail is in flow at every width.
+
+A flowed rail keeps `--kd-dock-flow-padding`, `2rem`, above and below itself. Two rails that
+flow one right after the other share it: the room goes above the first and below the last,
+with nothing between them.
 
 <Canvas of={DockStories.Flow} />
 
@@ -100,6 +104,7 @@ say which layer you mean: `var(--kd-z-sticky)`, `var(--kd-z-overlay)` and
 
 ## Customising
 
-`--kd-dock-gap`, `--kd-dock-line` and `--kd-dock-z` are declared on the block. The gap
+`--kd-dock-gap`, `--kd-dock-line`, `--kd-dock-flow-padding` and `--kd-dock-z` are declared
+on the block. The gap
 spaces the items and the tail's top margin together, so one value keeps the rhythm even.
 The line is the tail's height; set it to `0px` for a fixed rail with no tail at all.

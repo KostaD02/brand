@@ -18,6 +18,14 @@ text to name the link, give the anchor an `aria-label` and hide the SVG with `ar
 
 <Canvas of={IconLinkStories.Example} />
 
+## As a button
+
+The class clears the border and background and sets the pointer cursor, so it sits on a
+`<button>` as it does on an anchor. A button with `aria-pressed="true"` stays accent, which
+makes a pair of them a switch between two views.
+
+<Canvas of={IconLinkStories.Toggle} />
+
 ## In a row
 
 The block is `inline-flex` and centres its own icon, with `flex-shrink: 0` so it keeps its

@@ -11,7 +11,12 @@ export const STYLES = [
   { suffix: ".min", style: "compressed" },
 ] as const;
 
-export const SCRIPT_ENTRIES = [{ entry: "index.ts", name: NAME }] as const;
+export const SCRIPT_ENTRIES = [
+  { entry: "index.ts", name: NAME },
+  { entry: "diagrams.ts", name: `${NAME}-diagrams` },
+  { entry: "lightbox.ts", name: `${NAME}-lightbox` },
+  { entry: "reveal.ts", name: `${NAME}-reveal` },
+] as const;
 
 export const SCRIPT_VARIANTS = [
   { suffix: "", minify: false },

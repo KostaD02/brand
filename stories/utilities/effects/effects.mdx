@@ -157,10 +157,13 @@ parsed:
 ```
 
 ```js
-import { reveal } from "@kostad/brand/js";
+import { reveal } from "@kostad/brand/js/reveal";
 
 reveal();
 ```
+
+`@kostad/brand/js` exports it too, with every other script. Without a bundler the file is
+`dist/kostad-brand-reveal.min.js`.
 
 > Without `kd-js` nothing is held back and the animations simply run on load, so a page
 > whose JavaScript never arrives shows all of its content. That is the point of the flag:

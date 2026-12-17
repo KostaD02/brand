@@ -7,6 +7,16 @@
   flex-direction: row;
   justify-content: center;
   width: 100%;
+  padding-block: var(--#{$prefix}dock-flow-padding);
+
+  // ? Rails that flow one after another read as one block, the room goes around the pair
+  & + & {
+    padding-block-start: 0;
+  }
+
+  &:has(+ &) {
+    padding-block-end: 0;
+  }
 
   &::after {
     display: none;
@@ -20,6 +30,7 @@
 .#{$prefix}dock {
   --#{$prefix}dock-gap: #{map.get($spacers, 1)};
   --#{$prefix}dock-line: 90px;
+  --#{$prefix}dock-flow-padding: 2rem;
   --#{$prefix}dock-z: var(--#{$prefix}z-dropdown);
 
   position: fixed;
@@ -55,6 +66,7 @@
   }
 
   &__text {
+    padding-block: map.get($spacers, 1);
     writing-mode: vertical-rl;
     font-size: var(--#{$prefix}font-size-xxs);
     letter-spacing: 0.1rem;

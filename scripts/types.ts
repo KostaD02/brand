@@ -1,5 +1,5 @@
 import { writeFileSync } from "fs";
-import { resolve } from "path";
+import { basename, resolve } from "path";
 
 import ts from "typescript";
 
@@ -11,6 +11,7 @@ export function writeTypeDeclaration(
   entry: string,
   dtsPath: string,
   isSilent = false,
+  modules: Record<string, string> = {},
 ): boolean {
   try {
     const host: ts.ParseConfigFileHost = {
@@ -31,8 +32,18 @@ export function writeTypeDeclaration(
       declaration: true,
       emitDeclarationOnly: true,
     });
-    const { diagnostics } = program.emit(undefined, (_, text) => {
-      writeFileSync(dtsPath, text, "utf8");
+    const { diagnostics } = program.emit(undefined, (fileName, text) => {
+      // ? An entry that re-exports other entries emits their declarations too, each of those is written on its own turn
+      if (basename(fileName, ".d.ts") !== basename(entry, ".ts")) {
+        return;
+      }
+
+      const declaration = Object.entries(modules).reduce(
+        (result, [source, built]) => result.replaceAll(`"./${source}"`, `"./${built}"`),
+        text,
+      );
+
+      writeFileSync(dtsPath, declaration, "utf8");
     });
 
     if (diagnostics.length > 0) {

@@ -93,6 +93,30 @@ reveal();
 
 Without a bundler, serve `dist/kostad-brand.min.js` and import it from a `<script type="module">`. The [Effects](https://kostad02.github.io/brand/?path=/docs/utilities-effects--docs) page documents both.
 
+`@kostad/brand/js` holds every script. Each one also ships alone, as `@kostad/brand/js/reveal`, `@kostad/brand/js/diagrams` and `@kostad/brand/js/lightbox` (`dist/kostad-brand-<name>.min.js`), for a page that loads files directly and wants only what it uses.
+
+Mermaid diagrams (`kd-diagram`) and the full screen view for article pictures (`kd-lightbox`) each have a script of their own. Mermaid is not bundled, pass a function that loads it:
+
+```html
+<figure class="kd-diagram">
+  <pre class="mermaid">
+flowchart LR
+    A["Source"] --> B["Diagram"]
+  </pre>
+</figure>
+```
+
+```js
+import { diagrams } from "@kostad/brand/js/diagrams";
+import { lightbox } from "@kostad/brand/js/lightbox";
+
+diagrams(() => import("mermaid"))
+  .catch((error) => console.error(error))
+  .finally(() => lightbox());
+```
+
+The [Diagram](https://kostad02.github.io/brand/?path=/docs/components-diagram--docs) and [Lightbox](https://kostad02.github.io/brand/?path=/docs/components-lightbox--docs) pages document both.
+
 ## Development
 
 | Command         | Does                                    |
