@@ -44,6 +44,8 @@ rather than raised.
 `kd-card__header` is the third slot alongside `__body` and `__footer`: a full width row
 with the label on the left and whatever acts on it on the right. It aligns its children
 to the top, so a two line title does not drag the pill or the icon link down with it.
+`kd-card__title` is the child that gives way: it can shrink and wraps, breaking a long word
+if it has to, while everything else in the row keeps its size.
 
 <Canvas of={CardStories.Header} />
 

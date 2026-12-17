@@ -41,6 +41,11 @@ const scriptTargets = SCRIPT_ENTRIES.flatMap(({ entry, name }) =>
   })),
 );
 
+// * A declaration points at the built file of another entry, never at its source
+const scriptModules = Object.fromEntries(
+  SCRIPT_ENTRIES.map(({ entry, name }) => [entry, `${name}.js`]),
+);
+
 const tokensEntry = resolve(srcDir, TOKENS_ENTRY);
 
 main(isWatchMode, isSilentMode);
@@ -104,7 +109,7 @@ function build(isSilentMode: boolean): boolean {
     const from = resolve(scriptDir, entry);
     const to = resolve(distDir, `${name}.d.ts`);
 
-    if (!writeTypeDeclaration(from, to, isSilentMode)) {
+    if (!writeTypeDeclaration(from, to, isSilentMode, scriptModules)) {
       return false;
     }
   }

@@ -1,0 +1,124 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+
+import * as DiagramStories from "./diagram.stories.ts";
+
+<Meta of={DiagramStories} />
+
+# Diagram
+
+A [Mermaid](https://mermaid.js.org) diagram drawn in the browser and coloured from the brand
+tokens. The source sits in the page as text, `diagrams()` turns it into an SVG, and the
+figure keeps that text readable whenever the drawing does not happen.
+
+## Example
+
+<Canvas of={DiagramStories.Example} />
+
+The markup is a `figure` with `kd-diagram` around the `pre class="mermaid"` block Mermaid
+itself expects:
+
+```html
+<figure class="kd-diagram">
+  <pre class="mermaid">
+flowchart LR
+    T["Tokens"] --> E["Elements"]
+  </pre>
+</figure>
+```
+
+> Escape the source like any other text in HTML. A markdown pipeline does that for you when
+> it renders a fenced `mermaid` block into this markup.
+
+## Drawing
+
+Mermaid is not part of this package. `diagrams()` takes a function that loads it, and calls
+that function only when the page holds a diagram, so a page without one never downloads the
+library.
+
+```js
+import { diagrams } from "@kostad/brand/js/diagrams";
+
+diagrams(() => import("mermaid"));
+```
+
+Without a bundler, serve `dist/kostad-brand-diagrams.min.js` and Mermaid's ESM build, and
+import both by their address:
+
+```js
+import { diagrams } from "/vendor/kostad-brand/kostad-brand-diagrams.min.js";
+
+diagrams(() => import("/vendor/mermaid/mermaid.esm.min.mjs"));
+```
+
+> `@kostad/brand/js` exports `diagrams` as well, next to every other script. The entry of
+> its own is for a page that should not download the rest.
+
+The loader may resolve to the module or to the Mermaid object itself. Drawing waits for
+`document.fonts.ready` first, because labels are measured once and a late web font would
+leave them cut.
+
+## Colours
+
+The diagram is drawn with Mermaid's `base` theme and a stylesheet that points nodes, edges,
+labels and clusters at the theme roles: `--kd-bg-elevated`, `--kd-accent`,
+`--kd-border-strong`, `--kd-text-bright` and `--kd-text-muted`. They are custom properties
+inside the SVG, so switching the theme recolours a drawn diagram with no redraw. Try the
+Theme control in the toolbar above.
+
+> The stylesheet is written for flowcharts. Other diagram types draw, but keep more of
+> Mermaid's own look.
+
+## Before and without the drawing
+
+With no JavaScript the block is never drawn, and the source reads as a code block:
+
+<Canvas of={DiagramStories.Source} />
+
+With `kd-js` on `<html>`, the same flag [scroll reveal](?path=/docs/utilities-effects--docs)
+uses, the source is hidden while the script is on its way and the figure reserves
+`--kd-diagram-min-height`, so the text does not flash before the picture replaces it.
+
+If loading or drawing fails, every block that did not get its SVG is marked `data-failed`
+and shows its source again. The promise rejects with the original error, so the page decides
+what to do with it:
+
+```js
+diagrams(() => import("mermaid")).catch((error) => console.error(error));
+```
+
+<Canvas of={DiagramStories.Failed} />
+
+## Accessibility
+
+Give each diagram an `accTitle` and, when the picture says more than its labels, an
+`accDescr`. Mermaid writes them into the SVG as `title` and `desc`, and
+[Lightbox](?path=/docs/components-lightbox--docs) names its full screen view after the
+title.
+
+```
+flowchart LR
+    accTitle: How a request reaches the service
+    accDescr: The browser talks to the edge, the edge pushes the request down the tunnel.
+```
+
+## Options
+
+`diagrams(load, root, options)`. `root` is where to look for blocks, `document` by default.
+A block Mermaid has already drawn is skipped, so calling it again for content added later is
+safe.
+
+- `selector`: which elements hold a source, `pre.mermaid` by default.
+- `config`: merged over the defaults passed to `mermaid.initialize`, key by key at the top
+  level. The defaults turn `startOnLoad` off, set `securityLevel: "strict"`, take the font
+  from `--kd-font-secondary`, and draw labels as SVG text rather than HTML.
+- `prefix`: for a build compiled with a different `$prefix`.
+
+> Labels are SVG text on purpose. Mermaid measures HTML labels outside the article, where
+> prose sizes do not apply, and they came out narrower than the text they hold.
+
+## Customising
+
+`--kd-diagram-min-height` is the space kept while a diagram is being drawn, `12rem` by
+default. Set it near the height of the finished picture to keep the page from shifting.
+
+<Canvas of={DiagramStories.Diagram} />

@@ -79,21 +79,47 @@ code {
     max-width: 100%;
   }
 
-  ul:not(.#{$prefix}list) {
+  h2 {
+    margin: map.get($spacers, 5) 0 map.get($spacers, 3);
+  }
+
+  h3 {
+    margin: map.get($spacers, 4) 0 map.get($spacers, 2);
+  }
+
+  h4,
+  h5,
+  h6 {
+    margin: map.get($spacers, 3) 0 map.get($spacers, 2);
+  }
+
+  blockquote p {
+    margin: 0;
+  }
+
+  ul:not(.#{$prefix}list),
+  ol:not(.#{$prefix}list) {
     margin-block: map.get($spacers, 2) map.get($spacers, 3);
-    padding-inline-start: map.get($spacers, 3);
+    padding-inline-start: 0;
+    list-style-position: inside;
 
     li {
-      margin-bottom: map.get($spacers, 2);
+      margin-bottom: map.get($spacers, 1);
+    }
+  }
 
-      &::marker {
-        content: "\25b9  ";
-        color: var(--#{$prefix}accent);
+  li > ul:not(.#{$prefix}list),
+  li > ol:not(.#{$prefix}list) {
+    margin-block: map.get($spacers, 1) 0;
+    padding-inline-start: map.get($spacers, 4);
+  }
 
-        [dir="rtl"] & {
-          content: "\25c3  ";
-        }
-      }
+  ul:not(.#{$prefix}list) li::marker {
+    content: "\25b9  ";
+    color: var(--#{$prefix}accent);
+
+    [dir="rtl"] & {
+      content: "\25c3  ";
     }
   }
 }

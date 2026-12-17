@@ -1,0 +1,110 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+
+import * as LightboxStories from "./lightbox.stories.ts";
+
+<Meta of={LightboxStories} />
+
+# Lightbox
+
+A full screen view for the pictures in an article. `lightbox()` makes each one a button, and
+opens it in a native `dialog` with zoom controls. The stylesheet draws the view, the script
+is one call.
+
+## Example
+
+<Canvas of={LightboxStories.Example} />
+
+```js
+import { lightbox } from "@kostad/brand/js/lightbox";
+
+lightbox();
+```
+
+Without a bundler the file is `dist/kostad-brand-lightbox.min.js`. `@kostad/brand/js`
+exports `lightbox` too, together with every other script.
+
+There is no markup to write. By default the call picks up every image that is the direct
+child of a paragraph inside `kd-prose`, which is what a markdown pipeline emits for
+`![alt](src)`, and every drawn [Diagram](?path=/docs/components-diagram--docs). An image
+placed any other way, a hero above the text for example, is left alone.
+
+## What a picture gets
+
+Each target receives `kd-zoomable`, `role="button"`, `tabindex="0"` and an `aria-label` of
+`Open full screen:` followed by its name: the `alt` of an image, the `accTitle` of a
+diagram. A click, Enter or Space opens the view.
+
+> Write the `alt` as usual. It names the button and the dialog, and an image with none is
+> announced as just "image".
+
+## The view
+
+One `dialog.kd-lightbox` is appended to `body` and opened with `showModal()`, so the
+browser supplies the top layer, the focus trap and Esc.
+
+- The close button and Esc close it. A click outside the picture does not.
+- Focus returns to the picture that opened it.
+- The page behind does not scroll: `html:has(.kd-lightbox[open])` gets `overflow: hidden`.
+- The picture starts fitted to the screen at 100% and zooms through 150%, 200%, 300% and
+  400% with the buttons, or with `+`, `-` and `0` on the keyboard.
+- Once zoomed, a mouse drags the picture around. A touch screen pans it natively.
+
+> A zoom button that reaches its limit is disabled, and a disabled button cannot keep
+> focus. Focus moves to the other zoom button first, otherwise it would fall back to the
+> page and the keys would stop reaching the dialog.
+
+## With diagrams
+
+A diagram is only a target once it is drawn, so call `lightbox()` after `diagrams()` has
+settled. `finally` covers both outcomes: a diagram that failed stays text, and the images
+still get their full screen view.
+
+```js
+import { diagrams } from "@kostad/brand/js/diagrams";
+import { lightbox } from "@kostad/brand/js/lightbox";
+
+diagrams(() => import("mermaid"))
+  .catch((error) => console.error(error))
+  .finally(() => lightbox());
+```
+
+<Canvas of={LightboxStories.WithDiagram} />
+
+## Options
+
+`lightbox(root, options)`. `root` is where to look for targets, `document` by default. The
+call returns the `dialog`, or `undefined` when it found nothing to enlarge and added
+nothing to the page. A target that is already wired is skipped.
+
+- `selector`: which elements open the view. An `img` is shown as it is, any other element
+  is searched for an `svg`.
+- `labels`: the texts read by a screen reader, for a page that is not in English. `open`,
+  `close`, `zoomIn`, `zoomOut`, and the fallback names `image` and `diagram`.
+- `prefix`: for a build compiled with a different `$prefix`.
+
+<Canvas of={LightboxStories.Targets} />
+
+```js
+lightbox(document, {
+  selector: "[data-enlarge]",
+  labels: { open: "Enlarge", close: "Back to the page" },
+});
+```
+
+## Customising
+
+Three properties are declared on the dialog. `--kd-lightbox-bg` is the layer over the page,
+`--kd-bg-alpha` by default, and `--kd-lightbox-blur` how much of the page shows through it.
+`--kd-lightbox-button-size` is the side of the round controls, `2.75rem` so they stay a
+comfortable touch target.
+
+```css
+.kd-lightbox {
+  --kd-lightbox-blur: 12px;
+}
+```
+
+<Canvas of={LightboxStories.Lightbox} />
+
+> Set them on `.kd-lightbox` itself. The dialog declares its own values, so a value set on
+> `:root` or `body` is not inherited past them.

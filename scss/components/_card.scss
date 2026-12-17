@@ -41,6 +41,11 @@
     justify-content: space-between;
     gap: map.get($spacers, 2);
     width: 100%;
+
+    // ? The title gives way and wraps, whatever sits next to it keeps its size
+    > :not(.#{$prefix}card__title) {
+      flex-shrink: 0;
+    }
   }
 
   &__body {
@@ -51,6 +56,8 @@
   }
 
   &__title {
+    min-width: 0;
+    overflow-wrap: anywhere;
     font-family: var(--#{$prefix}font-primary);
     font-size: var(--#{$prefix}font-size-lg);
     font-weight: var(--#{$prefix}font-weight-semibold);

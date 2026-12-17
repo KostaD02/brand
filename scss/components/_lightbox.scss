@@ -1,0 +1,125 @@
+@use "sass:map";
+@use "../mixins/focus-ring" as *;
+@use "../variables/global" as *;
+
+.#{$prefix}zoomable {
+  cursor: zoom-in;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.#{$prefix}lightbox {
+  --#{$prefix}lightbox-bg: var(--#{$prefix}bg-alpha);
+  --#{$prefix}lightbox-blur: 6px;
+  --#{$prefix}lightbox-button-size: 2.75rem;
+
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: map.get($spacers, 5) map.get($spacers, 4) map.get($spacers, 4);
+  border: 0;
+  background: var(--#{$prefix}lightbox-bg);
+  backdrop-filter: blur(var(--#{$prefix}lightbox-blur));
+
+  &::backdrop {
+    background: transparent;
+  }
+
+  &[open] {
+    display: grid;
+  }
+
+  &__content {
+    display: flex;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    touch-action: manipulation;
+
+    // ? Auto margins center a small picture and fall back to 0 once it overflows, so nothing gets cut
+    img,
+    svg {
+      flex: none;
+      max-width: none;
+      max-height: none;
+      margin: auto;
+      border-radius: var(--#{$prefix}radius-md);
+      cursor: default;
+    }
+
+    svg p {
+      margin: 0;
+      font-size: inherit;
+      line-height: 1.5;
+    }
+
+    &--zoomed {
+      img,
+      svg {
+        cursor: grab;
+      }
+    }
+
+    &--dragging {
+      user-select: none;
+
+      img,
+      svg {
+        cursor: grabbing;
+      }
+    }
+  }
+
+  &__toolbar {
+    position: absolute;
+    inset-block-start: map.get($spacers, 3);
+    inset-inline-end: map.get($spacers, 3);
+    z-index: var(--#{$prefix}z-raised);
+    display: flex;
+    align-items: center;
+    gap: map.get($spacers, 2);
+  }
+
+  &__level {
+    min-width: 3.5rem;
+    font-size: var(--#{$prefix}font-size-sm);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    color: var(--#{$prefix}text-muted);
+  }
+
+  &__button {
+    display: grid;
+    place-items: center;
+    width: var(--#{$prefix}lightbox-button-size);
+    height: var(--#{$prefix}lightbox-button-size);
+    padding: 0;
+    border: var(--#{$prefix}border-width-1) solid var(--#{$prefix}border);
+    border-radius: var(--#{$prefix}radius-circle);
+    background: var(--#{$prefix}bg-elevated);
+    color: var(--#{$prefix}text-bright);
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      color: var(--#{$prefix}accent);
+      border-color: var(--#{$prefix}accent);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+  }
+}
+
+html:has(.#{$prefix}lightbox[open]) {
+  overflow: hidden;
+}

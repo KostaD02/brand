@@ -36,6 +36,15 @@ export const Example: Story = {
   render: () => iconLink("About this project", filledIcon),
 };
 
+const iconButton = (label: string, icon: string, pressed: boolean) =>
+  `<button type="button" class="kd-icon-link" aria-label="${label}" aria-pressed="${pressed}">${icon}</button>`;
+
+export const Toggle: Story = {
+  tags: ["!dev"],
+  render: () =>
+    `<div class="kd-d-flex kd-gap-1" role="group" aria-label="View">${iconButton("Code view", strokedIcon(iconPaths.code), true)}${iconButton("Saved view", strokedIcon(iconPaths.bookmark), false)}</div>`,
+};
+
 export const Row: Story = {
   tags: ["!dev"],
   render: () =>
