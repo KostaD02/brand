@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.9.0](https://github.com/KostaD02/brand/compare/v1.8.0...v1.9.0) (2026-12-17)
+
+### Features
+
+* add diagram and lightbox components with styling and documentation ([#17](https://github.com/KostaD02/brand/issues/17)) ([62c3100](https://github.com/KostaD02/brand/commit/62c31008e583ebbc0e4cca0433e023298cdd50ca))
+
 ## [1.8.0](https://github.com/KostaD02/brand/compare/v1.7.0...v1.8.0) (2026-11-27)
 
 ### Features
