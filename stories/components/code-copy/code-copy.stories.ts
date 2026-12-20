@@ -31,10 +31,7 @@ const file = `<pre><code class="hljs language-yaml"><span class="hljs-attr">serv
 export const Example: Story = {
   tags: ["!dev"],
   parameters: { docs: { story: { autoplay: true } } },
-  render: () =>
-    article(
-      `<p>Hover a block, or reach it with Tab, and press the button.</p>${command}`,
-    ),
+  render: () => article(`<p>Press the button in the corner of the block.</p>${command}`),
   play: ({ canvasElement }) => {
     codeCopy(canvasElement);
   },

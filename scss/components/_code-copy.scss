@@ -15,15 +15,14 @@
     width: var(--#{$prefix}code-copy-size);
     height: var(--#{$prefix}code-copy-size);
     padding: 0;
-    border: var(--#{$prefix}border-width-1) solid var(--#{$prefix}border);
+    border: 0;
     border-radius: var(--#{$prefix}radius-sm);
-    background: var(--#{$prefix}bg-elevated);
+
+    // ? The colour of the block itself: no box to see, and a long line does not show through the icon
+    background: var(--#{$prefix}code-bg);
     color: var(--#{$prefix}text-muted);
     cursor: pointer;
-    transition:
-      opacity var(--#{$prefix}duration-fast) var(--#{$prefix}easing),
-      color var(--#{$prefix}duration-fast) var(--#{$prefix}easing),
-      border-color var(--#{$prefix}duration-fast) var(--#{$prefix}easing);
+    transition: color var(--#{$prefix}duration-fast) var(--#{$prefix}easing);
 
     // * The button stays small next to one line of code, the reachable area around it does not
     &::after {
@@ -34,7 +33,6 @@
 
     &:hover {
       color: var(--#{$prefix}accent);
-      border-color: var(--#{$prefix}accent);
     }
 
     &:focus-visible {
@@ -43,31 +41,19 @@
 
     &--copied {
       color: var(--#{$prefix}success);
-      border-color: var(--#{$prefix}success);
     }
 
     &--failed,
     &--failed:hover {
       color: var(--#{$prefix}danger);
-      border-color: var(--#{$prefix}danger);
     }
   }
 
-  // ? With a pointer the button waits for it, so it never sits on top of code that is only being read
-  @media (hover: hover) {
-    &:not(:hover, :has(:focus-visible))
-      &__button:not(&__button--copied, &__button--failed) {
-      opacity: 0;
-    }
-  }
-
-  // ? A touch screen shows the button all the time, the room after the last character lets a long line scroll out from under it
-  @media (hover: none) {
-    > code {
-      padding-inline-end: calc(
-        var(--#{$prefix}code-copy-size) + var(--#{$prefix}code-copy-offset) * 2
-      );
-    }
+  // ? The button is always there, the room after the last character lets a long line scroll out from under it
+  > code {
+    padding-inline-end: calc(
+      var(--#{$prefix}code-copy-size) + var(--#{$prefix}code-copy-offset) * 2
+    );
   }
 }
 

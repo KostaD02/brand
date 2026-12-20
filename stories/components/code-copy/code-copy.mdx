@@ -31,12 +31,12 @@ element as its direct child, which is what a markdown pipeline emits for a fence
 Each block receives `kd-code-copy` and one `button.kd-code-copy__button` after its `code`.
 The button is named `Copy code` and shows an icon only.
 
-- With a mouse the button appears while the pointer is over the block, so it never covers
-  code that is only being read. Tab reaches it too, and focus shows it.
-- A touch screen has no hover, so there the button is always visible. The block gets room
-  after its last character, and a long first line scrolls out from under the button.
-- After a click the icon turns into a check mark for two seconds. A copy the browser
-  refused shows a cross in the danger colour.
+- The button is always visible, an icon in the muted text colour with no box around it. Its
+  background is the colour of the block, so a long first line does not show through it.
+- The block gets room after its last character, and a long first line scrolls out from
+  under the button.
+- Hover turns the icon to the accent colour. After a click it becomes a check mark for two
+  seconds, and a copy the browser refused shows a cross in the danger colour.
 - The result is also written to a visually hidden `role="status"` element that the call
   appends to `body`, so a screen reader announces `Copied` or `Could not copy`.
 
