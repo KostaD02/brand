@@ -18,6 +18,11 @@
     &::before {
       content: none;
     }
+
+    // ? The reset makes an svg a block, so its margins center it and text-align does not
+    svg {
+      margin: auto;
+    }
   }
 
   // ? The source, shown without JavaScript or when drawing fails, reads like a code block

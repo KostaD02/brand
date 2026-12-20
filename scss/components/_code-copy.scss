@@ -1,0 +1,64 @@
+@use "sass:map";
+@use "../mixins/focus-ring" as *;
+@use "../variables/global" as *;
+
+.#{$prefix}code-copy {
+  --#{$prefix}code-copy-size: 2rem;
+  --#{$prefix}code-copy-offset: #{map.get($spacers, 2)};
+
+  &__button {
+    position: absolute;
+    inset-block-start: var(--#{$prefix}code-copy-offset);
+    inset-inline-end: var(--#{$prefix}code-copy-offset);
+    display: grid;
+    place-items: center;
+    width: var(--#{$prefix}code-copy-size);
+    height: var(--#{$prefix}code-copy-size);
+    padding: 0;
+    border: 0;
+    border-radius: var(--#{$prefix}radius-sm);
+
+    // ? The colour of the block itself: no box to see, and a long line does not show through the icon
+    background: var(--#{$prefix}code-bg);
+    color: var(--#{$prefix}text-muted);
+    cursor: pointer;
+    transition: color var(--#{$prefix}duration-fast) var(--#{$prefix}easing);
+
+    // * The button stays small next to one line of code, the reachable area around it does not
+    &::after {
+      content: "";
+      position: absolute;
+      inset: calc(var(--#{$prefix}code-copy-offset) * -1);
+    }
+
+    &:hover {
+      color: var(--#{$prefix}accent);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &--copied {
+      color: var(--#{$prefix}success);
+    }
+
+    &--failed,
+    &--failed:hover {
+      color: var(--#{$prefix}danger);
+    }
+  }
+
+  // ? The button is always there, the room after the last character lets a long line scroll out from under it
+  > code {
+    padding-inline-end: calc(
+      var(--#{$prefix}code-copy-size) + var(--#{$prefix}code-copy-offset) * 2
+    );
+  }
+}
+
+@media print {
+  .#{$prefix}code-copy__button {
+    display: none;
+  }
+}
