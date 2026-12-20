@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.10.0](https://github.com/KostaD02/brand/compare/v1.9.0...v1.10.0) (2026-12-20)
+
+### Features
+
+* add code copy button ([#18](https://github.com/KostaD02/brand/issues/18)) ([77b2396](https://github.com/KostaD02/brand/commit/77b239634306424d172c1262d022940e3ee0042a))
+
 ## [1.9.0](https://github.com/KostaD02/brand/compare/v1.8.0...v1.9.0) (2026-12-17)
 
 ### Features
