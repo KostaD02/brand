@@ -27,7 +27,9 @@ regardless of zoom.
 ## Inline code
 
 `code` uses the mono family with the code foreground colour on an elevated background.
-Both are theme roles, so it recolours in light mode.
+Both are theme roles, so it recolours in light mode. Code is case sensitive, so it also sets
+`text-transform: none` and stays as written inside an uppercase table head or under
+`kd-text-uppercase`.
 
 <Canvas of={ContentStories.InlineCode} />
 

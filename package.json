@@ -39,6 +39,11 @@
       "default": "./dist/kostad-brand.js"
     },
     "./js/min": "./dist/kostad-brand.min.js",
+    "./js/code-copy": {
+      "types": "./dist/kostad-brand-code-copy.d.ts",
+      "default": "./dist/kostad-brand-code-copy.js"
+    },
+    "./js/code-copy/min": "./dist/kostad-brand-code-copy.min.js",
     "./js/diagrams": {
       "types": "./dist/kostad-brand-diagrams.d.ts",
       "default": "./dist/kostad-brand-diagrams.js"

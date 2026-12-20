@@ -13,6 +13,7 @@ export const STYLES = [
 
 export const SCRIPT_ENTRIES = [
   { entry: "index.ts", name: NAME },
+  { entry: "code-copy.ts", name: `${NAME}-code-copy` },
   { entry: "diagrams.ts", name: `${NAME}-diagrams` },
   { entry: "lightbox.ts", name: `${NAME}-lightbox` },
   { entry: "reveal.ts", name: `${NAME}-reveal` },

@@ -93,7 +93,7 @@ reveal();
 
 Without a bundler, serve `dist/kostad-brand.min.js` and import it from a `<script type="module">`. The [Effects](https://kostad02.github.io/brand/?path=/docs/utilities-effects--docs) page documents both.
 
-`@kostad/brand/js` holds every script. Each one also ships alone, as `@kostad/brand/js/reveal`, `@kostad/brand/js/diagrams` and `@kostad/brand/js/lightbox` (`dist/kostad-brand-<name>.min.js`), for a page that loads files directly and wants only what it uses.
+`@kostad/brand/js` holds every script. Each one also ships alone, as `@kostad/brand/js/reveal`, `@kostad/brand/js/diagrams`, `@kostad/brand/js/lightbox` and `@kostad/brand/js/code-copy` (`dist/kostad-brand-<name>.min.js`), for a page that loads files directly and wants only what it uses.
 
 Mermaid diagrams (`kd-diagram`) and the full screen view for article pictures (`kd-lightbox`) each have a script of their own. Mermaid is not bundled, pass a function that loads it:
 
@@ -116,6 +116,16 @@ diagrams(() => import("mermaid"))
 ```
 
 The [Diagram](https://kostad02.github.io/brand/?path=/docs/components-diagram--docs) and [Lightbox](https://kostad02.github.io/brand/?path=/docs/components-lightbox--docs) pages document both.
+
+A copy button for code blocks (`kd-code-copy`) is one call, there is no markup to write:
+
+```js
+import { codeCopy } from "@kostad/brand/js/code-copy";
+
+codeCopy();
+```
+
+The [Code copy](https://kostad02.github.io/brand/?path=/docs/components-code-copy--docs) page documents it.
 
 ## Development
 
